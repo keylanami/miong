@@ -1,0 +1,37 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "miong": {
+      ".read": "auth != null",
+
+      "status": { ".write": "auth != null" },
+      "ack": { ".write": "auth != null" },
+
+      "command": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['id', 'type', 'ts']) && (newData.child('type').val() === 'feed' || newData.child('type').val() === 'reset')"
+      },
+
+      "config": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['portionG', 'cooldownMin', 'maxPerDay'])",
+        "portionG":    { ".validate": "newData.isNumber() && newData.val() >= 5 && newData.val() <= 60" },
+        "cooldownMin": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1440" },
+        "maxPerDay":   { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 20" },
+        "quietFrom":   { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 23" },
+        "quietTo":     { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 23" },
+        "volume":      { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+        "schedule":    { ".validate": "newData.isString() && newData.val().length <= 23" },
+        "$other":      { ".validate": false }
+      },
+
+      "history": {
+        "$id": {
+          ".write": "auth != null",
+          ".validate": "newData.hasChildren(['tsMs', 'source', 'result'])"
+        }
+      }
+    }
+  }
+}
