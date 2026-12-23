@@ -27,7 +27,7 @@
 #include <Preferences.h>
 #include <ESP_I2S.h>  // bawaan ESP32 core 3.x
 
-#define USE_CLOUD 0  // 1 = sinkron ke Firebase (status, riwayat, pengaturan, perintah dari app)
+#define USE_CLOUD 1 // 1 = sinkron ke Firebase (status, riwayat, pengaturan, perintah dari app)
 #if USE_CLOUD
 #include <HTTPClient.h>
 #include <WiFiClientSecure.h>

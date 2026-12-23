@@ -3,5 +3,4 @@
 build/
 local.properties
 .idea/
-# google-services.json berisi API key proyekmu: jangan di-commit ke repo publik
 app/google-services.json
